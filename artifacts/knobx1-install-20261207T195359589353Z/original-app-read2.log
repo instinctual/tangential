@@ -1,0 +1,23 @@
+dfu-util 0.11
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2021 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+Opening DFU capable USB device...
+Device ID 1eaf:0003
+Device DFU version 0110
+Claiming USB DFU Interface...
+Setting Alternate Interface #2 ...
+Determining device status...
+DFU state(2) = dfuIDLE, status(0) = No error condition is present
+DFU mode device DFU version 0110
+Device returned transfer size 1024
+Copying data from DFU device to PC
+Upload	[                         ]   0%            0 bytesUpload	[=                        ]   4%         5120 bytesUpload	[==                       ]   8%        10240 bytesUpload	[===                      ]  12%        15360 bytesUpload	[====                     ]  16%        20480 bytesUpload	[=====                    ]  20%        24576 bytesUpload	[======                   ]  24%        29696 bytesUpload	[=======                  ]  28%        34816 bytesUpload	[========                 ]  32%        39936 bytesUpload	[========                 ]  35%        44032 bytesUpload	[=========                ]  36%        45056 bytesUpload	[==========               ]  40%        49152 bytesUpload	[===========              ]  44%        54272 bytesUpload	[============             ]  48%        59392 bytesUpload	[=============            ]  52%        64512 bytesUpload	[==============           ]  56%        69632 bytesUpload	[===============          ]  60%        73728 bytesUpload	[================         ]  64%        78848 bytesUpload	[=================        ]  68%        83968 bytesUpload	[==================       ]  72%        89088 bytesUpload	[===================      ]  76%        94208 bytesUpload	[====================     ]  80%        98304 bytesUpload	[=====================    ]  84%       103424 bytesUpload	[======================   ]  88%       108544 bytesUpload	[=======================  ]  92%       113664 bytesUpload	[======================== ]  96%       118784 bytesUpload	[=========================] 100%       122880 bytes
+Upload done.
+dfu-util: 
+Error during upload (LIBUSB_ERROR_PIPE)
+
+Received a total of 122880 bytes

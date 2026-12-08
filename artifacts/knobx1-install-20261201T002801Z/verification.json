@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-01T00:43:21.518869+00:00",
+  "unit_label": "First new KnobX1 programmed on 2026-11-30",
+  "programmed_revision": 11,
+  "image_sha256": "9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61",
+  "original_backup_verified_twice": true,
+  "runtime_verified_by_physical_path": "5-3",
+  "runtime_page": 1,
+  "hub_claimed_new_device": true,
+  "live_flare_connection_present": true,
+  "usb_input_reports_captured": 0,
+  "native_events_captured": 0,
+  "operator_control_check_confirmed": false,
+  "operator_response": "I have a second knob to program",
+  "verification_limit": "Firmware, boot, USB identity, diagnostics and Hub ownership verified. Operator control/lighting test was not confirmed before moving to the next unit.",
+  "captures_stopped": true,
+  "serial_number_note": "Uses the existing v0.11 serial 99000101. Other programmed units must be isolated for unambiguous standard-tool diagnostics and the single Mf Hub slot."
+}

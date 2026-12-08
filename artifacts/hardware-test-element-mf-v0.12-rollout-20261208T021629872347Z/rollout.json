@@ -1,0 +1,75 @@
+{
+  "verified_utc": "2026-12-08T02:35:27.634230+00:00",
+  "host": "ws104",
+  "units": [
+    {
+      "physical_label": 1,
+      "usb_serial": "1",
+      "previous_firmware": "v0.11, shared serial",
+      "firmware": "v0.12",
+      "page_after_usb_restart": 1,
+      "usb_configured": true,
+      "image_sha256": "5872c8a504bff2e0e74734b7d5f6eff8afbd1d8daee5605d68ee92d46090e0be",
+      "runtime_evidence": "unit-1/after.json",
+      "backup_evidence": "unit-1/backup.json",
+      "installation_evidence": "unit-1/installation.json"
+    },
+    {
+      "physical_label": 2,
+      "usb_serial": "2",
+      "previous_firmware": "v0.12, shared serial",
+      "firmware": "v0.12",
+      "page_after_usb_restart": 1,
+      "usb_configured": true,
+      "image_sha256": "bd2bdfdd4743398035339b5823a10e715864c5cb514ebf9863e3f70093a8e63f",
+      "runtime_evidence": "unit-2/after.json",
+      "backup_evidence": "unit-2/backup.json",
+      "installation_evidence": "unit-2/installation.json"
+    },
+    {
+      "physical_label": 3,
+      "usb_serial": "3",
+      "previous_firmware": "Factory VIA/Vial",
+      "firmware": "v0.12",
+      "page_after_usb_restart": 1,
+      "usb_configured": true,
+      "image_sha256": "59ee27964fc920c3611afbc6ac4ed42f9dc25d9b607a9c3f2b961edff9446107",
+      "runtime_evidence": "unit-3/after.json",
+      "backup_evidence": "unit-3/backup.json",
+      "installation_evidence": "unit-3/installation.json"
+    },
+    {
+      "physical_label": 4,
+      "usb_serial": "4",
+      "previous_firmware": "v0.11, shared serial",
+      "firmware": "v0.12",
+      "page_after_usb_restart": 1,
+      "usb_configured": true,
+      "image_sha256": "e8e955a1c0fd3ef7884c8c8fbba0c4086da1386f1c8a4934d5c1ae374634175e",
+      "runtime_evidence": "unit-4/after.json",
+      "backup_evidence": "unit-4/backup.json",
+      "installation_evidence": "unit-4/installation.json"
+    }
+  ],
+  "pages": [
+    "Jog",
+    "Fast scrub",
+    "Jog",
+    "Fast scrub"
+  ],
+  "clockwise": "forward on each page",
+  "large_knob": {
+    "tap_release": "Play",
+    "hold_300_ms": "Stop"
+  },
+  "unit_payloads_differ_only_at_usb_serial_offset": "0x1deb",
+  "hub_evidence": [
+    "unit-3/hub-registration.json",
+    "unit-4/hub-check.json"
+  ],
+  "hands_on_flame_transport_test_during_rollout": false,
+  "offline_validation": {
+    "python_tests_passed": 27,
+    "native_c_test_programs_passed": 2
+  }
+}

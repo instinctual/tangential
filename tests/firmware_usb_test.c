@@ -47,6 +47,8 @@ int main(void) {
         0x91,0x02,0xc0
     };
     assert(device_descriptor.idVendor == 0x04d8 && device_descriptor.idProduct == 0xfa1a);
+    assert(device_descriptor.iSerialNumber == 3);
+    assert(strcmp(strings[device_descriptor.iSerialNumber - 1], KNOBX1_USB_SERIAL) == 0);
     assert(device_descriptor.bMaxPacketSize0 == 8 && device_descriptor.bNumConfigurations == 2);
     assert(configurations[0].bConfigurationValue == 1 && configurations[1].bConfigurationValue == 2);
     assert(endpoints[0].bInterval == 20 && endpoints[1].bInterval == 16);
@@ -76,7 +78,7 @@ int main(void) {
                                          .wValue=1, .wIndex=0x5831, .wLength=12};
         length = 12;
         assert(installed_development_control(NULL, &request, &buffer, &length, NULL) == USBD_REQ_HANDLED);
-        assert(length == 12 && buffer[0] == 0x7f && buffer[1] == 0xff && buffer[10] == 11 && buffer[11] == 1);
+        assert(length == 12 && buffer[0] == 0x7f && buffer[1] == 0xff && buffer[10] == 12 && buffer[11] == 1);
         usbd_control_complete_callback complete = NULL;
         boot_requested = false;
         request = (struct usb_setup_data){.bmRequestType=0x40, .bRequest=0x54,
@@ -99,7 +101,7 @@ int main(void) {
     }
     assert(selected_page == 0);
     select_next_page();
-    configuration_set(NULL, 2); /* USB reconfiguration preserves orientation. */
+    configuration_set(NULL, 2); /* USB reconfiguration preserves the selected page. */
     assert(selected_page == 1 && (output_a & indicators) == GPIO5);
     reset_received();
     assert(selected_page == 1 && !(output_a & indicators));

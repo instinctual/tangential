@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-08T02:27:48.103463+00:00",
+  "operator_confirmed_label": 2,
+  "image_sha256": "bd2bdfdd4743398035339b5823a10e715864c5cb514ebf9863e3f70093a8e63f",
+  "embedded_usb_strings": [
+    "Tangential",
+    "KnobX1 Element-Mf transport",
+    "2"
+  ],
+  "payload_bytes": 8060
+}

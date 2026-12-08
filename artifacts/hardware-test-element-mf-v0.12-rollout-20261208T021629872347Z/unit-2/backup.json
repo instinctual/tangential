@@ -1,0 +1,11 @@
+{
+  "file": "previous-application.bin",
+  "bytes": 122880,
+  "sha256": "7d37ab8a5f8e506861410427e4bea843688be289dcae8bd41c4cd75290d81d20",
+  "previous_revision": 12,
+  "previous_payload_bytes": 8064,
+  "previous_payload_match": true,
+  "dfu_exit": 74,
+  "start_address": "0x08002000",
+  "end_address_exclusive": "0x08020000"
+}

@@ -1,5 +1,43 @@
 # KnobX1 Tangent Emulation Handoff
 
+## Numbered KnobX1 installations — 2026-12-07
+
+The operator identified each sticker before programming on `ws104`. Knobs #1 through #6 now report USB serials `1` through `6` respectively. Each rebooted into v0.12 on page 1 with USB configured. Knobs #1, #4 and #5 previously ran v0.11, #2 ran unnumbered v0.12, and #3 and #6 ran factory VIA/Vial. Each prior application was backed up. Both factory units had two independent firmware and settings readbacks that matched the original factory checksum. The six numbered application payloads differ by one byte, the serial digit. [Installation and backup records](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/rollout-through-6.json)
+
+Hub registered #3 in the Element Mf slot with a live Flare connection. As #4, #5 and #6 were plugged in, Tangent's Synapse diagnostic triggered discovery and Hub automatically recorded each new serial in the same slot. The single-digit serials worked with the existing panel configuration. This rollout verified USB identity and Hub discovery. Hands-on verification of the six numbered units in Flame remains open. [Flare connection for #3](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-3/hub-registration.json) · [Hub discovery for #4](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-4/hub-check.json) · [Hub discovery for #5](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-5/hub-check.json) · [Hub discovery for #6](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-6/hub-check.json)
+
+### Programming another numbered unit
+
+1. Ask for the physical label on the connected knob. Build its image with `python3 scripts/build_firmware.py --label N`, replacing `N` with the sticker number. Check the serial and SHA-256 in the manifest under `build/unit-N/`.
+2. Record the USB identity and physical port. For factory VIA/Vial units, save the layout with the inspector, then start the Vial unlock and hold the large dial until the tool reports success. A 12-second hold completed the unlock on #6. For an older numbered or shared-serial emulator, select its current serial with `emulator_control.py` before requesting the bootloader.
+3. Match the new Maple DFU address to the same physical port. Confirm alternate 2 identifies application flash at `0x08002000`. Save the prior application and settings before writing. For a factory unit, compare two independent 122,880-byte readbacks. After reboot, verify the sticker serial, revision 12 and page 1 with `python3 scripts/emulator_control.py status --serial N`. [Factory installation on #6](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-6/installation.json) · [Factory backup verification](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/unit-6/backup.json)
+
+## Batch Play and Timeline Jog in Flare 2027.2.1 — 2026-12-07
+
+The real Element Mf reproduced the reported Batch Play Jog issue on `ws104`. Play and Stop worked in Batch Play, but the ring and horizontal trackball left the stopped playhead stationary. Hub sent native Jog steps to the live Flare connection in both captured runs. The same clip responded to the ring in the Timeline and in the Timeline's Fullscreen Player. The operator reported that this behavior predates the v0.12 page change. [Observations and captures](artifacts/diagnostics/batch-player-20261207T200659Z/findings.md)
+
+## Alternating Jog and fast scrub on the fresh unit — 2026-12-07
+
+The fresh KnobX1 on `ws104` runs v0.12. The small button advances through Jog, fast scrub, Jog, fast scrub, then back to Jog. Clockwise moves forward on every page. The operator specified exact repeats for pages 3 and 4. Jog sends movement on the native Mf ring and fast scrub sends movement on the Mf horizontal trackball. The large dial plays on a short release and stops after a 300 ms hold. The steady white underglow uses RGB `(2, 2, 2)`.
+
+The knob entered Maple DFU on port `5-5.4.4` after the Vial physical unlock. Two independent 122,880-byte factory application and settings readbacks matched the original factory checksum. The archived v0.12 image has SHA-256 `ae4883fc5380d87ffc43a377664a8f3d6f606e1136bedae5b67e62766376f593`. DFU wrote 8,064 application bytes at `0x08002000` using alternate 2. The initial preflight identified the previous v0.11 candidate before the operator requested the new layout. [Factory backup](artifacts/knobx1-install-20261207T195359589353Z/original-firmware-backup.json) · [Selected image and installation](artifacts/knobx1-install-20261207T195359589353Z/installation.json)
+
+The 24 Python tests and two native C test programs passed. They cover the native report bytes for both directions on each page, button gestures and page wraparound. After flashing, the target reported USB configured, revision 12 and page 1 at bus 5 device 6. Tangent Hub was listening and the Flame family client list was empty during this check. [Build validation](artifacts/firmware-candidates/element-mf-v0.12/validation.json) · [Runtime diagnostics](artifacts/knobx1-install-20261207T195359589353Z/runtime-status.json)
+
+During the physical check, 112 native USB motion reports followed the page sequence `1 → 2 → 3 → 4 → 1`. Clockwise then counterclockwise produced positive then negative deltas on all four pages. Only the ring moved on pages 1/3, and only trackball X moved on pages 2/4. The final diagnostic returned page 1 and the capture ended. This check exercised the dial and page switch with Flame closed. [Physical page verification](artifacts/knobx1-install-20261207T195359589353Z/page-verification.json)
+
+## Additional unit programming — 2026-11-30
+
+The first new KnobX1 has been programmed with the unchanged, verified v0.11 image (`9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61`). Evidence is in `artifacts/knobx1-install-20261201T002801Z/` (UTC date). Its factory VIA/Vial identity, descriptor, definition, and mappings matched the original baseline. Two independent 122880-byte application/settings readbacks matched each other and the first unit's factory SHA256 `a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90`. The resident bootloader was excluded and left untouched.
+
+The target was physical USB path `5-3`: factory device 5:2, DFU 5:3, then emulator 5:4. Revision 11, page 1, and USB configuration were verified by explicitly opening that bus/address. An older emulator remained attached through USB forwarding at `9-1`; the user subsequently disconnected it, and Tangent Hub then claimed the newly programmed unit. Flare's existing connection stayed healthy. The current v0.11 image uses serial `99000101` on every copy: isolate programmed units before using the unqualified emulator-control helper or testing the single Mf Hub slot. Never use a response from another copy as verification of the new target.
+
+The operator moved on to the second knob before testing the first unit's controls and lighting. The first unit's captures were stopped. [First unit verification](artifacts/knobx1-install-20261201T002801Z/verification.json)
+
+The second new KnobX1 was programmed on physical USB port `5-3`. Two independent 122,880-byte reads of its factory application and settings matched each other and the recorded factory checksum. The Maple bootloader exposed alternate 2 at `0x08002000`, and the installation used the same 8,080-byte v0.11 application as the first unit. [Second unit backup](artifacts/knobx1-install-20261201T005347Z-unit2/original-firmware-backup.json) · [Installation record](artifacts/knobx1-install-20261201T005347Z-unit2/installation.json)
+
+After reboot, the second unit reported revision 11, page 1 on bus 5 device 7. Tangent Hub claimed that USB device and Flare had an established Hub connection. Hands-on control and lighting checks remain open for this unit. [Second unit runtime check](artifacts/knobx1-install-20261201T005347Z-unit2/runtime-status.json)
+
 ## Verified four-page firmware — 2026-11-18
 
 The final decision is to keep v0.11: normal/reversed Jog on pages 1/2 and normal/reversed Mf-style faster scrubbing on pages 3/4. The user confirmed all page indicators, reversals, and Play/Stop behavior, then clarified that true Shuttle should vary ongoing playback speed. A live real-Mf comparison showed movement stops with the trackball. Repeated native Play might increase playback rate, but the user could not confirm it confidently and explicitly chose to leave the current behavior in place. **Do not resume continuous-speed Shuttle work unless requested.** All captures and monitoring processes are stopped. The user has reconnected KnobX1; revision 11 and page 1 were verified again.
@@ -43,17 +81,15 @@ If this recurs, inspect `sudo ss -tnp '( sport = :64246 or dport = :64246 )'` an
 
 ## Repository checkpoint
 
-- Public GitHub repository: [instinctual/tangential](https://github.com/instinctual/tangential). The owner changed its visibility to public after initial publication; this was confirmed through the GitHub API.
-- Local branch `main` tracks `origin/main`; remote URL is `https://github.com/instinctual/tangential.git`.
-- Published four-page implementation and hardware evidence: [`60e5d67dad6c6e8bc4147c1b1ac30897f9a55f7e`](https://github.com/instinctual/tangential/commit/60e5d67dad6c6e8bc4147c1b1ac30897f9a55f7e), `Add four native transport pages`. Local and remote heads were verified after publication.
-- Final acceptance is recorded in [operator-acceptance.json](artifacts/hardware-test-element-mf-v0.11/operator-acceptance.json). The subsequent [reconnection record](artifacts/hardware-test-element-mf-v0.11/reconnected.json) confirms revision 11, page 1, and configured USB. These are the latest saved hardware observations; this documentation checkpoint makes no device changes.
-- Initial project commit: [`3a1e51e24894b2107e38fdc1486b7835e096ddc8`](https://github.com/instinctual/tangential/commit/3a1e51e24894b2107e38fdc1486b7835e096ddc8), `Add KnobX1 Tangent transport firmware`. It was pushed and its remote SHA verified.
-- Source, contributor instructions, build lock, tests, firmware snapshots, hardware captures, and both original application readbacks are committed. `.cache/`, `.venv/`, and `build/` remain ignored. `.gitattributes` preserves artifact bytes; all 141 archived evidence files and both original firmware checksums were checked before the initial commit.
-- Use `git log -1` for the newest documentation commit; the initial commit above is a fixed historical checkpoint. These notes follow that publication and make no additional firmware changes.
+The public repository uses `main` as its default branch. The v0.12 source builds the reference image with `make firmware` and numbered images with `python3 scripts/build_firmware.py --label N`. [Repository](https://github.com/instinctual/tangential) · [v0.12 firmware source](https://github.com/instinctual/tangential/commit/651b92e671e98f58b4feb11c7d24428426aec575)
+
+For this checkpoint, all 27 Python tests and both native C test programs passed. Fresh builds of the reference image and all six numbered images matched their archived binaries byte for byte. The unit records include the backup checksums, DFU results and USB identity after reboot. [Six-unit verification](artifacts/hardware-test-element-mf-v0.12-rollout-20261208T021629872347Z/rollout-through-6.json)
+
+The v0.11 checkpoint records the earlier page order and its hands-on Flare test. The initial firmware commit contains the original factory readbacks. [v0.11 source](https://github.com/instinctual/tangential/commit/60e5d67dad6c6e8bc4147c1b1ac30897f9a55f7e) · [v0.11 operator acceptance](artifacts/hardware-test-element-mf-v0.11/operator-acceptance.json) · [v0.11 reconnection](artifacts/hardware-test-element-mf-v0.11/reconnected.json) · [Initial firmware commit](https://github.com/instinctual/tangential/commit/3a1e51e24894b2107e38fdc1486b7835e096ddc8)
 
 ## Earlier development state — 2026-11-16
 
-The entries below preserve the earlier v0.10 checkpoint. The verified v0.11 state and final decisions are at the top of this file.
+The entries below preserve the v0.10 checkpoint. The numbered v0.12 installations and their verification records appear at the top of this file.
 
 - Workspace: `/vol/engineering/dev/tangential` on `ws104`.
 - User approved installing experimental onboard firmware. Original application/settings flash was read twice into `artifacts/research/firmware/knobx1-original-app-read{1,2}.bin`; both 122,880-byte reads match SHA256 `a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90`. Both tools stalled on the extra end-of-region read; the complete returned bytes match. The first 8 KiB bootloader is excluded; restore has not been tested.
@@ -75,7 +111,7 @@ The entries below preserve the earlier v0.10 checkpoint. The verified v0.11 stat
 
 Use the KnobX1 with Flame's native Tangent integration:
 
-- Use the four accepted Jog/fast-scrubbing pages and reversed orientations described in the verified firmware section; this supersedes the earlier Jog-only restriction.
+- On v0.12 use the alternating four-page cycle documented above. Pages 3 and 4 exactly repeat pages 1 and 2, including direction.
 - Tap and release the large knob for Play; hold for 300 ms for Stop. This explicitly supersedes the earlier request for alternating large-knob presses.
 - Hold-and-turn acceleration is not implemented; the user accepted omitting that gesture.
 - The implementation runs on the knob itself, with no external USB adapter or workstation bridge.
@@ -160,7 +196,7 @@ The earlier workstation-bridge discussion is historical. No workstation bridge i
 
 ## Follow-up verification
 
-1. Preserve the accepted v0.11 four-page controls, 300 ms Stop hold, and RGB `(2,2,2)` underglow. Page operation has operator confirmation in Flare; no input request or capture monitor is pending/running. Continuous-speed Shuttle is explicitly deferred.
+1. Record hands-on Timeline tests for numbered v0.12 units by physical label. Check both directions on the four pages, tap for Play, and hold for 300 ms for Stop. For Batch Play, the real Mf comparison covers the reference panel. The KnobX1 tap and hold in that viewer still need a separate check.
 2. Portability beyond this workstation's tested Flame/Flare builds, simultaneous operation with a real Mf, and restoring the original firmware remain untested. The real Mf descriptor and control-report comparisons are now complete; do not claim universal compatibility.
 3. Keep underglow steady dim white; do not add animations or playback-state indication unless requested.
 

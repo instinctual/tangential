@@ -1,0 +1,25 @@
+{
+  "capture": "artifacts/knobx1-install-20261201T002801Z/usb-controls.pcap",
+  "packets": 2186,
+  "record_counts": [
+    {
+      "bus": 5,
+      "device": 4,
+      "event": "S",
+      "transfer_type": 2,
+      "endpoint": 128,
+      "count": 1093
+    },
+    {
+      "bus": 5,
+      "device": 4,
+      "event": "C",
+      "transfer_type": 2,
+      "endpoint": 128,
+      "count": 1093
+    }
+  ],
+  "hid_report_descriptors": [],
+  "input_events": [],
+  "output_reports": []
+}

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-08T02:26:45.357998+00:00",
+  "physical_port": "5-5.4.4",
+  "dfu_bus": 5,
+  "dfu_device": 5,
+  "selected_image": "tangential-knobx1-element-mf.bin",
+  "image_sha256": "5872c8a504bff2e0e74734b7d5f6eff8afbd1d8daee5605d68ee92d46090e0be",
+  "physical_label": 1,
+  "expected_serial": "1",
+  "payload_bytes": 8060,
+  "application_origin": "0x08002000",
+  "alternate": 2,
+  "dfu_exit": 74,
+  "manifest_status": 0,
+  "resident_bootloader_written": false
+}

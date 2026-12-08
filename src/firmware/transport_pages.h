@@ -8,16 +8,14 @@
 #define TRANSPORT_PAGE_COUNT 4
 #define PAGE_BUTTON_BOOT_HOLD_MS 2000
 
-/* Pages 1/2 use the Mf ring; pages 3/4 use the horizontal trackball,
- * labelled Shuttle in Flame's shipped map. Even-numbered pages reverse
- * the physical encoder direction. Page indices here are zero-based. */
+/* The page index is zero-based. The four indicators cycle through ring
+ * (Jog), trackball X (fast scrub), ring, trackball X. */
 static inline uint8_t transport_page_encoder(uint8_t page) {
-    return page < 2 ? 2 : 0;
+    return (page % 2 == 0) ? 2 : 0;
 }
 
-static inline int32_t transport_page_counts(uint8_t page, int8_t physical_step) {
-    int32_t counts = (int32_t)physical_step * ELEMENT_MF_JOG_COUNTS_PER_STEP;
-    return (page & 1) ? -counts : counts;
+static inline int32_t transport_step_counts(int8_t physical_step) {
+    return (int32_t)physical_step * ELEMENT_MF_JOG_COUNTS_PER_STEP;
 }
 
 typedef enum {

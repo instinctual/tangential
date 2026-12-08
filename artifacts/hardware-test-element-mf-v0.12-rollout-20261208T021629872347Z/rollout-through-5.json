@@ -1,0 +1,83 @@
+{
+  "verified_utc": "2026-12-08T02:38:26.384312+00:00",
+  "host": "ws104",
+  "units": [
+    {
+      "physical_label": 1,
+      "usb_serial": "1",
+      "previous_firmware": "v0.11, shared serial",
+      "revision": 12,
+      "startup_page": 1,
+      "usb_configured": true,
+      "runtime_record": "unit-1/after.json",
+      "installation_record": "unit-1/installation.json",
+      "backup_record": "unit-1/backup.json"
+    },
+    {
+      "physical_label": 2,
+      "usb_serial": "2",
+      "previous_firmware": "v0.12, shared serial",
+      "revision": 12,
+      "startup_page": 1,
+      "usb_configured": true,
+      "runtime_record": "unit-2/after.json",
+      "installation_record": "unit-2/installation.json",
+      "backup_record": "unit-2/backup.json"
+    },
+    {
+      "physical_label": 3,
+      "usb_serial": "3",
+      "previous_firmware": "Factory VIA/Vial",
+      "revision": 12,
+      "startup_page": 1,
+      "usb_configured": true,
+      "runtime_record": "unit-3/after.json",
+      "installation_record": "unit-3/installation.json",
+      "backup_record": "unit-3/backup.json"
+    },
+    {
+      "physical_label": 4,
+      "usb_serial": "4",
+      "previous_firmware": "v0.11, shared serial",
+      "revision": 12,
+      "startup_page": 1,
+      "usb_configured": true,
+      "runtime_record": "unit-4/after.json",
+      "installation_record": "unit-4/installation.json",
+      "backup_record": "unit-4/backup.json"
+    },
+    {
+      "physical_label": 5,
+      "usb_serial": "5",
+      "previous_firmware": "v0.11, shared serial",
+      "revision": 12,
+      "startup_page": 1,
+      "usb_configured": true,
+      "runtime_record": "unit-5/after.json",
+      "installation_record": "unit-5/installation.json",
+      "backup_record": "unit-5/backup.json"
+    }
+  ],
+  "pages": [
+    "Jog",
+    "Fast scrub",
+    "Jog",
+    "Fast scrub"
+  ],
+  "clockwise": "Forward on every page",
+  "tap_release": "Play",
+  "hold_ms_for_stop": 300,
+  "numbered_application_payload_difference": "USB serial digit only",
+  "serial_byte_offset": "0x1deb",
+  "hub_evidence": [
+    "unit-3/hub-registration.json",
+    "unit-4/hub-check.json",
+    "unit-5/hub-check.json"
+  ],
+  "individual_onscreen_transport_tests": false,
+  "earlier_summary": "rollout.json",
+  "offline_validation": {
+    "python_tests_passed": 27,
+    "native_c_test_programs_passed": 2
+  }
+}

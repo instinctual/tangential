@@ -1,0 +1,128 @@
+{
+  "host": "ws104",
+  "app": "Autodesk Flare 2027.2.1",
+  "real_mf": {
+    "vendor": "Tangent Wave Ltd.",
+    "product": "element-Mf",
+    "serial": "55024780",
+    "usb_bus": 1,
+    "device_address": 2
+  },
+  "hub_port": 64246,
+  "live_flare_client_port": 47290,
+  "single_live_hub_client_observed": true,
+  "operator_observations": {
+    "KnobX1": "Works via the Timeline. Operator reports the issue through Batch Play predates the page change. Individual Batch Play/Stop behavior on the emulator was not confirmed in this session.",
+    "Element Mf in Batch Play": "Dedicated Play and Stop work. Neither the outer ring nor the horizontally rolled trackball moves the stopped playhead."
+  },
+  "runs_separated_by_five_seconds_without_usb_input": [
+    {
+      "number": 1,
+      "start_us": 1796674198754733,
+      "end_us": 1796674205939040,
+      "usb_input_reports": 76,
+      "usb_nonzero_ring_reports": 67,
+      "usb_nonzero_trackball_x_reports": 0,
+      "ring_positive_raw_counts": 767,
+      "ring_negative_raw_counts": -469,
+      "native_transport_messages": 11,
+      "positive_jog_total": 7,
+      "negative_jog_total": -4,
+      "shuttle_values": [
+        0
+      ],
+      "native_action_counts": {
+        "ActionOn 0x00070005": 1,
+        "ActionOff 0x00070005": 1,
+        "ActionOn 0x00070004": 1,
+        "ActionOff 0x00070004": 1,
+        "ActionOn 0x20000089": 1,
+        "ActionOff 0x20000089": 1,
+        "ActionOn 0x20000000": 1,
+        "ActionOff 0x20000000": 1
+      }
+    },
+    {
+      "number": 2,
+      "start_us": 1796674213459366,
+      "end_us": 1796674218227563,
+      "usb_input_reports": 82,
+      "usb_nonzero_ring_reports": 78,
+      "usb_nonzero_trackball_x_reports": 0,
+      "ring_positive_raw_counts": 1455,
+      "ring_negative_raw_counts": -406,
+      "native_transport_messages": 24,
+      "positive_jog_total": 19,
+      "negative_jog_total": -5,
+      "shuttle_values": [
+        0
+      ],
+      "native_action_counts": {
+        "ActionOn 0x20000089": 1,
+        "ActionOff 0x20000089": 1,
+        "ActionOn 0x20000000": 1,
+        "ActionOff 0x20000000": 1
+      }
+    }
+  ],
+  "tipc_modes_announced": [
+    {
+      "us": 1796674209910201,
+      "mode_id": "0x00040000",
+      "name": "Media Pnl",
+      "command": "ModeValue"
+    },
+    {
+      "us": 1796674209993465,
+      "mode_id": "0x00070000",
+      "name": "Timeline",
+      "command": "ModeValue"
+    }
+  ],
+  "flow_decoding": [
+    {
+      "from_port": 64246,
+      "to_port": 47290,
+      "counts": {
+        "0xa": 35,
+        "0x8": 6,
+        "0xb": 6
+      },
+      "warning": null,
+      "trailing_bytes": 0
+    },
+    {
+      "from_port": 47290,
+      "to_port": 64246,
+      "counts": {
+        "0x85": 2,
+        "0xa3": 10155
+      },
+      "warning": null,
+      "trailing_bytes": 0
+    }
+  ],
+  "separate_batch_only_interval": {
+    "start_us": 1796674282702241,
+    "end_us": 1796674327982812,
+    "usb_reports": 0,
+    "hub_transport_frames": 0,
+    "operator_answer": "Neither moves it"
+  },
+  "raw_captures": {
+    "mf-usb.pcap": {
+      "bytes": 15034,
+      "sha256": "9d723dd88d387f47a460495b162213e5b07ead53391b338b614eb838a2cedc3c"
+    },
+    "mf-tipc.pcap": {
+      "bytes": 1226280,
+      "sha256": "6c191990eb5551484a85c58b95537ece648e6db3d58e4b060d2767ea33a15f0b"
+    }
+  },
+  "dropped_packets": {
+    "usb": 0,
+    "tcp": 0
+  },
+  "knob_capture": "Device swapped before the requested two-view run. Zero successful knob input reports captured.",
+  "scope": "Passive inspection only. No profile, firmware, Hub service, or application changes."
+}

@@ -1,0 +1,24 @@
+{
+  "unit": "Second new KnobX1",
+  "timestamp_utc": "2026-12-01T00:53:47.767344+00:00",
+  "factory": {
+    "idVendor": "5831",
+    "idProduct": "4249",
+    "manufacturer": "Binepad",
+    "product": "KnobX1",
+    "busnum": "5",
+    "devnum": "5"
+  },
+  "physical_path": "5-3",
+  "baseline_checks": {
+    "via_protocol_version": true,
+    "vial_protocol_version": true,
+    "vial_keyboard_uid": true,
+    "vial_definition": true,
+    "layers": true,
+    "usb_descriptors": true
+  },
+  "candidate": "artifacts/firmware-candidates/element-mf-v0.11/tangential-knobx1-element-mf.bin",
+  "sha256": "9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61",
+  "application_only_bytes": 8080
+}

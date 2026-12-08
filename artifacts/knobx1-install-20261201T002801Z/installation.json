@@ -1,0 +1,17 @@
+{
+  "manufacturer": "Tangential",
+  "product": "KnobX1 Element-Mf transport",
+  "serial": "99000101",
+  "busnum": "5",
+  "devnum": "4",
+  "idVendor": "04d8",
+  "idProduct": "fa1a",
+  "physical_path": "5-3",
+  "source_image": "artifacts/firmware-candidates/element-mf-v0.11/tangential-knobx1-element-mf.bin",
+  "image_sha256": "9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61",
+  "payload_bytes": 8080,
+  "application_origin": "0x08002000",
+  "resident_bootloader_written": false,
+  "dfu_exit": 74,
+  "backup_manifest": "artifacts/knobx1-install-20261201T002801Z/original-firmware-backup.json"
+}

@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-07T20:02:34.523028+00:00",
+  "operator_sequence": "Clockwise, then counterclockwise on each page, advancing with the small button. Operator replied Done.",
+  "pages_observed": [
+    1,
+    2,
+    3,
+    4,
+    1
+  ],
+  "wrap_observed": true,
+  "page_motion": {
+    "1": {
+      "control": "Jog",
+      "encoder": 2,
+      "usb_report_byte": 5,
+      "reports_with_motion": 31,
+      "direction_runs": [
+        1,
+        -1
+      ],
+      "clockwise_counts": 962,
+      "counterclockwise_counts": -1332
+    },
+    "2": {
+      "control": "Fast scrub",
+      "encoder": 0,
+      "usb_report_byte": 3,
+      "reports_with_motion": 23,
+      "direction_runs": [
+        1,
+        -1
+      ],
+      "clockwise_counts": 740,
+      "counterclockwise_counts": -1110
+    },
+    "3": {
+      "control": "Jog",
+      "encoder": 2,
+      "usb_report_byte": 5,
+      "reports_with_motion": 30,
+      "direction_runs": [
+        1,
+        -1
+      ],
+      "clockwise_counts": 1036,
+      "counterclockwise_counts": -1184
+    },
+    "4": {
+      "control": "Fast scrub",
+      "encoder": 0,
+      "usb_report_byte": 3,
+      "reports_with_motion": 28,
+      "direction_runs": [
+        1,
+        -1
+      ],
+      "clockwise_counts": 888,
+      "counterclockwise_counts": -1184
+    }
+  },
+  "configured_revision": 12,
+  "final_page": 1,
+  "current_unit_motion_verified_on_usb": true,
+  "end_to_end_application_test": false,
+  "verification_scope": "Native HID reports from the fresh knob, corroborated by its page diagnostics. The desktop had no live Flame/Flare client at runtime verification."
+}

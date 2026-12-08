@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-08T02:33:17Z",
+  "physical_label": 3,
+  "physical_port": "5-5.4.4",
+  "usb_bus": 5,
+  "usb_address": 16,
+  "usb_serial": "3",
+  "hub_panel_list": {
+    "type": "Element-Mf",
+    "number": "1",
+    "serial": "3"
+  },
+  "hub_owned_target_usb": true,
+  "native_client": {
+    "process": "flare",
+    "state": "ESTABLISHED",
+    "hub_port": 64246
+  },
+  "evidence": "The Hub XML entry, the device USB serial, fuser ownership by the running TangentHub, and the Flare loopback connection were read on ws104. The earlier Synapse diagnostic snapshot ended before Hub persisted this serial.",
+  "onscreen_transport_exercised": false
+}

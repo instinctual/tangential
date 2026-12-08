@@ -1,0 +1,25 @@
+{
+  "physical_label": 4,
+  "target_usb_serial": "4",
+  "before": {
+    "utc": "2026-12-08T02:34:50.302890+00:00",
+    "mf_slot_serial": "3",
+    "hub_has_target_open": false,
+    "active_native_clients": 0
+  },
+  "test_application": "Tangent Synapse (vendor connection test)",
+  "flame_transport_tested": false,
+  "during": {
+    "utc": "2026-12-08T02:34:58.135593+00:00",
+    "mf_slot_serial": "3",
+    "hub_has_target_open": true,
+    "active_native_clients": 1
+  },
+  "result": "Hub opened the target and recorded its exact serial for the Element-Mf slot.",
+  "after": {
+    "utc": "2026-12-08T02:34:59.616213+00:00",
+    "mf_slot_serial": "4",
+    "hub_has_target_open": false,
+    "active_native_clients": 0
+  }
+}

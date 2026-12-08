@@ -5,20 +5,22 @@
 #include "transport_pages.h"
 
 static void test_transport_pages(void) {
+    /* Zero-based USB report positions captured from the real Mf. */
+    const uint8_t motion_byte[] = {5, 3, 5, 3};
+    assert(TRANSPORT_PAGE_COUNT == sizeof(motion_byte));
     for (uint8_t page = 0; page < TRANSPORT_PAGE_COUNT; page++) {
         uint8_t encoder = transport_page_encoder(page);
-        assert(encoder == (page < 2 ? 2 : 0));
         for (int direction = -1; direction <= 1; direction += 2) {
-            int32_t counts = transport_page_counts(page, direction);
-            assert(counts == ((page & 1) ? -direction : direction) * 74);
+            int32_t counts = transport_step_counts(direction);
+            assert(counts == direction * 74);
             for (unsigned held = 0; held < 3; held++) {
                 uint8_t button = held == 1 ? ELEMENT_MF_PLAY_BUTTON : held == 2 ? ELEMENT_MF_STOP_BUTTON : 0;
+                uint8_t expected[15] = {0};
+                expected[1] = button;
+                expected[motion_byte[page]] = (uint8_t)(direction * 74);
                 uint8_t report[15];
                 element_mf_transport_report(report, button, counts, encoder);
-                assert(report[1] == button && (int8_t)report[3 + encoder] == counts);
-                for (unsigned i = 0; i < 15; i++) {
-                    if (i != 1 && i != 3u + encoder) assert(report[i] == 0);
-                }
+                assert(memcmp(report, expected, sizeof(expected)) == 0);
             }
         }
     }

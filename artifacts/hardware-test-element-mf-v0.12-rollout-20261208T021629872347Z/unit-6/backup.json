@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T02:41:26.081484+00:00",
+  "physical_port": "5-5.4.4",
+  "physical_label": 6,
+  "reads": [
+    {
+      "file": "original-app-read1.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "dfu_exit": 74
+    },
+    {
+      "file": "original-app-read2.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "dfu_exit": 74
+    }
+  ],
+  "start_address": "0x08002000",
+  "end_address_exclusive": "0x08020000",
+  "resident_bootloader_included": false,
+  "identical_independent_reads": true,
+  "initial_stack_pointer": "0x20000400",
+  "reset_vector": "0x8002239",
+  "same_hash_as_reference_unit": true
+}

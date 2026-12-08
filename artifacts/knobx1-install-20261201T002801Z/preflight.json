@@ -1,0 +1,17 @@
+{
+  "comparison_to": "artifacts/ws104-knobx1-baseline-20261116.json",
+  "checks": {
+    "via_protocol_version": true,
+    "vial_protocol_version": true,
+    "vial_keyboard_uid": true,
+    "vial_definition": true,
+    "layers": true,
+    "usb_descriptors_match": true
+  },
+  "new_physical_path": "/sys/bus/usb/devices/5-3",
+  "programming_image": "artifacts/firmware-candidates/element-mf-v0.11/tangential-knobx1-element-mf.bin",
+  "image_sha256": "9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61",
+  "python_tests_passed": 24,
+  "native_test_programs_passed": 2,
+  "firmware_readback_pending": true
+}
