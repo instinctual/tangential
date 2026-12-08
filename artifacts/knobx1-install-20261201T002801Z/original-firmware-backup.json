@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-01T00:32:40.954853+00:00",
+  "device_baseline": "artifacts/knobx1-install-20261201T002801Z/baseline.json",
+  "physical_path": "5-3",
+  "reads": [
+    {
+      "file": "artifacts/knobx1-install-20261201T002801Z/original-app-read1.bin",
+      "exit_code": 74,
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90"
+    },
+    {
+      "file": "artifacts/knobx1-install-20261201T002801Z/original-app-read2.bin",
+      "exit_code": 74,
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90"
+    }
+  ],
+  "identical_independent_reads": true,
+  "start_address": "0x08002000",
+  "end_address_exclusive": "0x08020000",
+  "bootloader_region_included": false,
+  "initial_stack_pointer": "0x20000400",
+  "reset_vector": "0x8002239",
+  "matches_first_knob_factory_backup": true,
+  "readback_note": "The bootloader may stall the extra end-of-region upload request after returning all 122880 bytes; matching complete reads are required.",
+  "restore_tested": false,
+  "firmware_written_to_new_device": false
+}

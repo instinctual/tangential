@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-08T02:28:01.569162+00:00",
+  "physical_port": "5-5.4.4",
+  "bus": 5,
+  "device": 11,
+  "manufacturer": "Tangential",
+  "product": "KnobX1 Element-Mf transport",
+  "serial": "2",
+  "revision": 12,
+  "page": 1,
+  "usb_configured": true,
+  "uptime_ms": 11683
+}

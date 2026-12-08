@@ -1,0 +1,25 @@
+{
+  "physical_label": 3,
+  "target_usb_serial": "3",
+  "before": {
+    "utc": "2026-12-08T02:32:25.572002+00:00",
+    "mf_slot_serial": "0",
+    "hub_has_target_open": false,
+    "active_native_clients": 0
+  },
+  "test_application": "Tangent Synapse (vendor connection test)",
+  "flame_transport_tested": false,
+  "during": {
+    "utc": "2026-12-08T02:32:45.602194+00:00",
+    "mf_slot_serial": "0",
+    "hub_has_target_open": true,
+    "active_native_clients": 1
+  },
+  "result": "Exact serial recognition was not established during the diagnostic.",
+  "after": {
+    "utc": "2026-12-08T02:32:46.534480+00:00",
+    "mf_slot_serial": "0",
+    "hub_has_target_open": true,
+    "active_native_clients": 0
+  }
+}

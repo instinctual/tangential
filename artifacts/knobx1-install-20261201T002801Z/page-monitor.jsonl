@@ -1,0 +1,1 @@
+{"utc": "2026-12-01T00:40:02.518696+00:00", "status": {"gpio_a": "0xb6c7", "gpio_b": "0xfeff", "uptime_ms": 285880, "small_button_down": false, "large_button_down": false, "usb_configured": true, "debounced_large_button": false, "revision": 11, "page": 1}}

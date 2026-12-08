@@ -1,0 +1,82 @@
+{
+  "utc": "2026-12-07T20:07:39.208830+00:00",
+  "host": "ws104",
+  "app": "Flare 2027.2.1",
+  "operator_report": "Batch Play ignores the knob while Timeline works. The behavior predates the latest firmware.",
+  "emulator_revision": 12,
+  "initial_page": 1,
+  "one_live_hub_client_observed": true,
+  "hub_owned_emulator": true,
+  "shipped_map": "/opt/Autodesk/presets/2027.2.1/tangentPanel/element-mf-map.xml",
+  "map_sha256": "72492e2c4517392c99583ae16f962eb5badcd9bcfc8fb3646e8a7db6baa69cec",
+  "controls_sha256": "93259c89784bd5b6a11491bc7c70cd27b5dae0c5e751d57dfdc86b1ab40b8059",
+  "mode_names": {
+    "0x00025000": "CC TL Master",
+    "0x00026000": "CC TL Shadows",
+    "0x00027000": "CC TL Midtones",
+    "0x00028000": "CC TL Highlights",
+    "0x00030000": "CW TL",
+    "0x00031000": "CW",
+    "0x00032000": "CC Master",
+    "0x00033000": "CC Shadows",
+    "0x00034000": "CC Midtones",
+    "0x00035000": "CC Highlights",
+    "0x00036000": "Look",
+    "0x00037000": "Look TL",
+    "0x00038000": "HDR",
+    "0x00039000": "HDR TL",
+    "0x00040000": "Media Pnl",
+    "0x00050000": "Freeform",
+    "0x00060000": "Reels",
+    "0x00070000": "Timeline",
+    "0x00080000": "Player",
+    "0x00081000": "Src-Seq",
+    "0x00082000": "Triptych",
+    "0x00090000": "Full Scrn",
+    "0x00100000": "Other",
+    "0x00110000": "IM Sel|Log",
+    "0x00120000": "IM Sel|ScLin",
+    "0x00130000": "IM Sel|Video",
+    "0x00140000": "IM Sel|Tone",
+    "0x00150000": "IM Sel|Ctrl",
+    "0x00160000": "IM Sel|Curves",
+    "0x00180000": "IM Selective",
+    "0x00210000": "IM Prim Log",
+    "0x00220000": "IM Prim ScLin",
+    "0x00230000": "IM Prim Video",
+    "0x00240000": "IM Tone",
+    "0x00250000": "IM Control",
+    "0x00260000": "IM Curves",
+    "0x00280000": "IM Other"
+  },
+  "standard_transport_mappings": [
+    {
+      "control": "Button:14",
+      "key": "0x20000000",
+      "display_name": null,
+      "sensitivity": null,
+      "mapped_modes": 37
+    },
+    {
+      "control": "Button:15",
+      "key": "0x20000089",
+      "display_name": null,
+      "sensitivity": null,
+      "mapped_modes": 37
+    },
+    {
+      "control": "Encoder:0",
+      "key": "0x81000001",
+      "display_name": "Shuttle",
+      "sensitivity": "5",
+      "mapped_modes": 37
+    },
+    {
+      "control": "Encoder:2",
+      "key": "0x81000001",
+      "display_name": "Jog",
+      "sensitivity": null,
+      "mapped_modes": 37
+    }
+  ]
+}

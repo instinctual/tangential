@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-01T01:00:58.796926+00:00",
+  "unit": "Second new KnobX1",
+  "physical_path": "5-3",
+  "usb_bus": 5,
+  "usb_address": 7,
+  "vendor_product": "04d8:fa1a",
+  "manufacturer": "Tangential",
+  "product": "KnobX1 Element-Mf transport",
+  "emulator_serial": "99000101",
+  "diagnostic_revision": 11,
+  "page": 1,
+  "usb_configured": true,
+  "uptime_ms": 11113,
+  "tangent_hub_owns_device": true,
+  "usb_driver": "usbfs",
+  "established_flame_family_connection": true,
+  "verification_method": "Direct runtime diagnostics selected by current physical port, bus and address",
+  "live_transport_or_lighting_confirmed": false
+}

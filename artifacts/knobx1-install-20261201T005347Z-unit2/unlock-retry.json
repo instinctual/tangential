@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-01T00:59:27.429946+00:00",
+  "first_window": "Counted down from 50 to 10, then reset to 50 and timed out while still in factory firmware.",
+  "retry_target": "same port 5-3, same factory bus 5 device 5",
+  "read_only_lock_status_prior_to_retry": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "operation": "Restarted the standard Vial physical unlock request."
+}

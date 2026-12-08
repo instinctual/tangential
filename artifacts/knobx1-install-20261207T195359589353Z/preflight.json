@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-07T19:53:59.743928+00:00",
+  "folder": "artifacts/knobx1-install-20261207T195359589353Z",
+  "physical_port": "5-5.4.4",
+  "factory": {
+    "idVendor": "5831",
+    "idProduct": "4249",
+    "manufacturer": "Binepad",
+    "product": "KnobX1",
+    "serial": "vial:f64c2b3c",
+    "busnum": "5",
+    "devnum": "4"
+  },
+  "baseline": "baseline.json",
+  "model_checks": {
+    "via_protocol_version": true,
+    "vial_protocol_version": true,
+    "vial_keyboard_uid": true,
+    "vial_definition": true,
+    "layers": true,
+    "usb_descriptors": true
+  },
+  "original_lock_status_prefix": "00000001",
+  "image": "artifacts/firmware-candidates/element-mf-v0.11/tangential-knobx1-element-mf.bin",
+  "image_sha256": "9b422e19e642746201313b41129174da16c791d44403078b063c3f28e6514a61",
+  "bytes_in_application_image": 8080
+}

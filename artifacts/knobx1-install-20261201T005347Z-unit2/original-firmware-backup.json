@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-01T01:00:38.067761+00:00",
+  "unit": "Second new KnobX1",
+  "physical_path": "5-3",
+  "bootloader_devnum": "6",
+  "baseline": "baseline.json",
+  "identical_independent_reads": true,
+  "start_address": "0x08002000",
+  "end_address_exclusive": "0x08020000",
+  "bootloader_region_included": false,
+  "reads": [
+    {
+      "file": "original-app-read1.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "exit_code": 74
+    },
+    {
+      "file": "original-app-read2.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "exit_code": 74
+    }
+  ],
+  "reset_vector": "0x8002239",
+  "initial_stack_pointer": "0x20000400",
+  "matches_previous_factory_image": true,
+  "restore_tested": false,
+  "readback_note": "A trailing LIBUSB_ERROR_PIPE can occur after the full 122880 bytes have been returned."
+}

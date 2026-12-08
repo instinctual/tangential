@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-07T19:55:41.344951+00:00",
+  "physical_port": "5-5.4.4",
+  "dfu_usb_bus": "5",
+  "dfu_usb_device": "5",
+  "dfu_bcdDevice": "0201",
+  "start_address": "0x08002000",
+  "end_address_exclusive": "0x08020000",
+  "bootloader_region_included": false,
+  "reads": [
+    {
+      "file": "original-app-read1.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "dfu_exit": 74
+    },
+    {
+      "file": "original-app-read2.bin",
+      "bytes": 122880,
+      "sha256": "a03fd94c015aa069ed80102acd57c9a7c2f316d58d8a2eafb2925ca942abca90",
+      "dfu_exit": 74
+    }
+  ],
+  "identical_independent_reads": true,
+  "initial_stack_pointer": "0x20000400",
+  "reset_vector": "0x8002239",
+  "same_hash_as_reference_unit": true,
+  "restore_tested": false,
+  "readback_note": "dfu-util can report a terminal pipe stall following the full 122880-byte transfer. Both copies were checked for exact length, equal contents and valid vectors."
+}

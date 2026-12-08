@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-01T00:36:36.266778+00:00",
+  "physical_path": "5-3",
+  "selected_usb_bus": 5,
+  "selected_usb_address": 4,
+  "manufacturer": "Tangential",
+  "serial": "99000101",
+  "revision": 11,
+  "page": 1,
+  "usb_configured": true,
+  "gpio_a": "0xb6c7",
+  "gpio_b": "0xfeff",
+  "uptime_ms": 79636,
+  "large_button_down": false,
+  "small_button_down": false,
+  "scope": "Read-only diagnostics explicitly addressed to the newly programmed unit; not the older forwarded emulator."
+}

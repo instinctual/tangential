@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-08T02:30:10.809911+00:00",
+  "physical_label": 3,
+  "physical_port": "5-5.4.4",
+  "bus": 5,
+  "device": 14,
+  "manufacturer": "Binepad",
+  "product": "KnobX1",
+  "serial": "vial:f64c2b3c",
+  "previous_firmware": "Factory VIA/Vial",
+  "revision": null,
+  "baseline": "factory-baseline.json"
+}
