@@ -87,9 +87,12 @@ static const struct usb_config_descriptor configurations[] = {
      .interface = interfaces},
 };
 
-/* A distinct numeric serial lets development tools reject real panels. */
+/* The unnumbered reference build retains the original development serial. */
+#ifndef KNOBX1_USB_SERIAL
+#define KNOBX1_USB_SERIAL "99000101"
+#endif
 static const char *const strings[] = {
-    "Tangential", "KnobX1 Element-Mf transport", "99000101"
+    "Tangential", "KnobX1 Element-Mf transport", KNOBX1_USB_SERIAL
 };
 
 void sys_tick_handler(void) {
@@ -143,7 +146,7 @@ static enum usbd_request_return_codes development_control(
         for (unsigned i = 0; i < 4; i++) diagnostic_report[4 + i] = now >> (8 * i);
         diagnostic_report[8] = configured;
         diagnostic_report[9] = pressed;
-        diagnostic_report[10] = 11; /* Development protocol/build revision. */
+        diagnostic_report[10] = 12; /* Development protocol/build revision. */
         diagnostic_report[11] = selected_page + 1;
         *buffer = diagnostic_report;
         if (*length > sizeof(diagnostic_report)) *length = sizeof(diagnostic_report);
@@ -197,7 +200,7 @@ static void update_page_indicators(void) {
 
 static void select_next_page(void) {
     selected_page = (selected_page + 1) % TRANSPORT_PAGE_COUNT;
-    /* Do not reinterpret buffered motion using the new control/direction. */
+    /* Buffered motion belongs to the previous page's control. */
     pending_counts = 0;
     update_page_indicators();
 }
@@ -300,7 +303,7 @@ int main(void) {
         if (boot_requested) enter_bootloader();
         uint8_t next = (gpio_get(GPIOB, GPIO12) ? 1 : 0) | (gpio_get(GPIOB, GPIO13) ? 2 : 0);
         int8_t encoder_step = encoder_read_step(&encoder, next);
-        int32_t counts = transport_page_counts(selected_page, encoder_step);
+        int32_t counts = transport_step_counts(encoder_step);
         if (configured && counts && pending_counts + counts <= 32767 &&
             pending_counts + counts >= -32767) {
             pending_counts += counts;
